@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fizika platformasi</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#14202e;--mute:#5a6676;--line:#dde2e9;--acc:#1f5fd0;--ok:#17803d;--bad:#b3261e;--warn:#9a6700;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--card:#171e27;--ink:#e6eaf0;--mute:#97a3b3;--line:#2a3441;--acc:#6ea2ff;--ok:#4cc27f;--bad:#ff8a80;--warn:#e3b341}}
+:root[data-theme="dark"]{--bg:#0f141b;--card:#171e27;--ink:#e6eaf0;--mute:#97a3b3;--line:#2a3441;--acc:#6ea2ff;--ok:#4cc27f;--bad:#ff8a80;--warn:#e3b341}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+#who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+h2{font-size:18px;margin:0 0 8px}
+h3{font-size:16px;margin:16px 0 6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--mute);padding:8px 14px;font:inherit;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#fff}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--mute);padding:10px 14px;font:inherit;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button[aria-current="page"]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.card .card{border-radius:8px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.mute{color:var(--mute);font-size:14px}
+.btn{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+.btn.ghost{background:none;color:var(--acc)}
+.btn.sm{padding:4px 10px;font-size:14px}
+.btn.danger{border-color:var(--bad);color:var(--bad);background:none}
+.btn:disabled{opacity:.5;cursor:default}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.q{margin-bottom:14px}.q label{display:block;padding:4px 0;cursor:pointer}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+input[type=text],input[type=password],input[type=email],input[type=number],input[type=search],textarea,select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
+.spec{height:10px;border-radius:5px;background:linear-gradient(to right,#4b3a78 0%,#7a2fd0 36%,#2f5bff 50%,#17b8a0 59%,#e8d51a 74%,#f0922b 78%,#e5322d 84%,#7a1a1a 100%)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px}.stat b{display:block;font-size:20px}
+svg{width:100%;height:auto;display:block}
+details summary{cursor:pointer;list-style:none}details summary b{display:block}details ul,.card ol{margin:10px 0;padding-left:20px}details .btn{margin-top:6px}
+.f{display:block;margin:8px 0}.f input,.f textarea,.f select{display:block;width:100%;margin-top:4px}
+.f.r{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.f.r input{display:inline;width:auto;margin-top:5px}
+.err{color:var(--bad);min-height:20px}
+.timer{position:sticky;top:0;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-weight:600}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);border-radius:8px;margin-bottom:12px;font-size:14px}
+li .btn.sm{margin-left:6px}
+.fr{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}.fr:last-child{border-bottom:0}
+.fr code{font:600 16px/1.4 "Cambria Math","Times New Roman",serif;min-width:190px}
+.fr .mute{flex:1;min-width:180px}
+.dots{max-width:220px;margin:10px auto 0}
+#dsv,#sv{max-width:600px;margin:10px auto 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Fizika platformasi <span class="mute">11-sinf</span></h1><div id="who"></div></header>
+<div id="net"></div>
+<nav id="tabs"></nav>
+<main id="view"><p class="mute">Yuklanmoqda…</p></main>
+</div>
+<script>
+/* =====================================================================
+   FIREBASE (ixtiyoriy). Bo'sh qoldirilsa, sayt faqat shu qurilmada
+   ishlaydi. Ulash tartibi: FIREBASE.md faylida.
+   Misol:
+   const FIREBASE={apiKey:"...",authDomain:"loyiha.firebaseapp.com",projectId:"loyiha",appId:"..."};
+   ===================================================================== */
+const FIREBASE=null;
+/* O'quvchi hisoblari uchun ichki email domeni (o'zgartirish shart emas, emailga xat yuborilmaydi) */
+const STUDENT_DOMAIN='students.example.com';
+
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const rid=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dtt=t=>t?new Date(t).toLocaleString('uz-UZ',{dateStyle:'short',timeStyle:'short'}):'—';
+const pct=r=>r.t?Math.round(r.s/r.t*100):0;
+const normC=s=>s.trim().toUpperCase().replace(/\s+/g,'');
+const keyOf=(n,f,c)=>[n,f,c].join('|').toLowerCase().replace(/[\/.#$\[\]]/g,'_');
+const CYR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ў:'o',қ:'q',ғ:'g',ҳ:'h'};
+const translit=s=>[...s.toLowerCase()].map(ch=>CYR[ch]??ch).join('').replace(/[^a-z0-9]/g,'');
+const genPw=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789';return [...crypto.getRandomValues(new Uint32Array(6))].map(x=>A[x%A.length]).join('')};
+async function hash(pw){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fp1:'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+
+/* ===================== Standart mazmun ===================== */
+const QS=[
+ {q:'Fotoeffekt nima?',o:['Yorug‘lik ta’sirida moddadan elektronlarning chiqishi','Yorug‘likning prizmada ranglarga ajralishi','Metallning qizishi natijasida nurlanishi','Yorug‘likning ikki tirqishda interferensiyasi'],a:0,e:'Fotoeffekt – yorug‘lik ta’sirida moddadan elektronlarning ajralib chiqishi.'},
+ {q:'Fotoeffektning qizil chegarasi nima?',o:['Eng katta chastota','Elektronlar chiqa oladigan eng katta to‘lqin uzunligi (eng kichik chastota)','Eng katta intensivlik','Eng kichik to‘xtatuvchi kuchlanish'],a:1,e:'Qizil chegaradan past chastotada foton energiyasi chiqish ishidan kichik bo‘ladi.'},
+ {q:'Chastota o‘zgarmay, yorug‘lik intensivligi 2 marta oshirildi. Nima o‘zgaradi?',o:['Maksimal kinetik energiya 2 marta ortadi','Elektronlar soni ortadi, maksimal kinetik energiya o‘zgarmaydi','Maksimal kinetik energiya kamayadi','Hech narsa o‘zgarmaydi'],a:1,e:'Intensivlik fotonlar sonini, chastota esa har bir foton energiyasini belgilaydi.'},
+ {q:'Yorug‘lik chastotasi oshirilsa (intensivlik o‘zgarmasa), maksimal kinetik energiya qanday o‘zgaradi?',o:['Kamayadi','O‘zgarmaydi','Ortadi','Avval ortadi, keyin kamayadi'],a:2,e:'Eynshteyn tenglamasiga ko‘ra Ek,max = hν − φ, chastota ortsa energiya ham ortadi.'},
+ {q:'Eynshteyn tenglamasi qaysi javobda to‘g‘ri yozilgan?',o:['hν = φ − Ek,max','hν = φ + Ek,max','hν = φ · Ek,max','hν = Ek,max / φ'],a:1,e:'Foton energiyasi chiqish ishiga va elektronning kinetik energiyasiga sarflanadi.'},
+ {q:'To‘lqin uzunligi 500 nm bo‘lgan foton energiyasi taxminan qancha? (hc ≈ 1240 eV·nm)',o:['0,5 eV','1,2 eV','2,5 eV','4,0 eV'],a:2,e:'E = 1240 / 500 ≈ 2,5 eV.'},
+ {q:'Natriyning chiqish ishi taxminan 2,3 eV. Qizil chegara to‘lqin uzunligi taxminan qancha?',o:['280 nm','400 nm','540 nm','1000 nm'],a:2,e:'λ₀ = hc / φ = 1240 / 2,3 ≈ 540 nm.'},
+ {q:'Natriyga (φ ≈ 2,3 eV) 400 nm to‘lqin uzunlikdagi yorug‘lik tushdi. Maksimal kinetik energiya qancha?',o:['0,8 eV','2,3 eV','3,1 eV','5,4 eV'],a:0,e:'Foton energiyasi 1240/400 = 3,1 eV; Ek,max = 3,1 − 2,3 = 0,8 eV.'},
+ {q:'Natriyga (φ ≈ 2,3 eV) 400 nm to‘lqin uzunlikdagi yorug‘lik tushganda to‘xtatuvchi kuchlanish qancha?',o:['0,8 V','1,6 V','2,3 V','3,1 V'],a:0,e:'eUt = Ek,max = 0,8 eV, demak Ut = 0,8 V.'},
+ {q:'Foton haqida qaysi fikr to‘g‘ri?',o:['Tinch massali kichik qattiq zarra','Energiya kvanti: tinch massasi nol, energiya va impulsga ega','Faqat to‘lqin','Elektronning boshqa nomi'],a:1,e:'Foton – elektromagnit maydon energiyasining kvanti.'}];
+const QS_ATOM=[
+ {q:'Rezerford tajribasida alfa zarralarning ozgina qismi katta burchakka og‘ishi nimani ko‘rsatdi?',o:['Atom markazida kichik, massiv, musbat zaryadli yadro bor','Atom bir tekis zaryadlangan shar','Elektronlar yadroda joylashgan','Alfa zarralar manfiy zaryadli'],a:0,e:'Katta burchakka sochilish faqat kichik hajmda to‘plangan katta musbat zaryad bilan tushuntiriladi.'},
+ {q:'Atom yadrosining o‘lchami taxminan qancha?',o:['10⁻⁸ m','10⁻¹⁰ m','10⁻¹⁵ m','10⁻²⁰ m'],a:2,e:'Atom ~10⁻¹⁰ m, yadro esa ~10⁻¹⁵ m – yuz ming marta kichik.'},
+ {q:'Borning birinchi postulati nimani bildiradi?',o:['Elektron istalgan orbitada nurlanib harakatlanadi','Atom statsionar holatlarda bo‘lganda nurlanmaydi','Elektron yadroga qulaydi','Foton energiyasi chastotaga bog‘liq emas'],a:1,e:'Statsionar holatlarda atom energiya chiqarmaydi va yutmaydi.'},
+ {q:'Vodorod atomida elektron n = 3 sathdan n = 2 sathga o‘tdi (En = −13,6/n² eV). Chiqqan foton energiyasi qancha?',o:['1,9 eV','3,4 eV','10,2 eV','12,1 eV'],a:0,e:'E₃ = −1,51 eV, E₂ = −3,40 eV; hν = −1,51 − (−3,40) ≈ 1,89 eV.'},
+ {q:'Oldingi savoldagi fotonning to‘lqin uzunligi taxminan qancha? (hc ≈ 1240 eV·nm)',o:['122 nm','486 nm','656 nm','1875 nm'],a:2,e:'λ = 1240 / 1,89 ≈ 656 nm – Balmer seriyasining qizil chizig‘i.'},
+ {q:'Asosiy holatdagi vodorod atomining ionlanish energiyasi qancha?',o:['3,4 eV','10,2 eV','13,6 eV','27,2 eV'],a:2,e:'Elektronni n = 1 dan n = ∞ ga chiqarish uchun 13,6 eV kerak.'},
+ {q:'Balmer seriyasi elektronning qaysi sathga o‘tishida hosil bo‘ladi?',o:['n = 1','n = 2','n = 3','n = 4'],a:1,e:'Balmer seriyasi n = 2 sathga o‘tishlarda hosil bo‘ladi va asosan ko‘rinadigan sohada yotadi.'},
+ {q:'Layman seriyasi spektrning qaysi sohasida joylashgan?',o:['Infraqizil','Ko‘rinadigan','Ultrabinafsha','Radioto‘lqinlar'],a:2,e:'n = 1 ga o‘tishlarda energiya katta (≥ 10,2 eV), bu ultrabinafsha soha.'}];
+const QS_YADRO=[
+ {q:'²³⁸₉₂U yadrosida nechta neytron bor?',o:['92','146','238','330'],a:1,e:'N = A − Z = 238 − 92 = 146.'},
+ {q:'Bir elementning izotoplari nimasi bilan farq qiladi?',o:['Protonlar soni','Elektronlar soni','Neytronlar soni','Kimyoviy xossalari'],a:2,e:'Izotoplarda Z bir xil, neytronlar soni (demak A) har xil.'},
+ {q:'²²⁶₈₈Ra yadrosi alfa yemirilishga uchradi. Qanday yadro hosil bo‘ladi?',o:['²²²₈₆Rn','²²⁶₈₉Ac','²²²₉₀Th','²³⁰₈₆Rn'],a:0,e:'Alfa yemirilishda A 4 ga, Z 2 ga kamayadi: 226 − 4 = 222, 88 − 2 = 86 (radon).'},
+ {q:'Beta-minus yemirilishda yadroning zaryad soni Z va massa soni A qanday o‘zgaradi?',o:['Z 1 ga kamayadi, A o‘zgarmaydi','Z 1 ga ortadi, A o‘zgarmaydi','Z 2 ga kamayadi, A 4 ga kamayadi','O‘zgarmaydi'],a:1,e:'Neytron protonga aylanadi va elektron chiqadi: Z + 1, A o‘zgarmaydi.'},
+ {q:'Gamma nurlanish nima?',o:['Geliy yadrolari oqimi','Elektronlar oqimi','Yuqori energiyali fotonlar','Neytronlar oqimi'],a:2,e:'Gamma nurlar – qisqa to‘lqinli elektromagnit nurlanish; A va Z o‘zgarmaydi.'},
+ {q:'Yod-131 ning yarim yemirilish davri 8 kun. 24 kundan keyin dastlabki yadrolarning qancha qismi qoladi?',o:['1/2','1/3','1/4','1/8'],a:3,e:'24 kun = 3T; N = N₀ · 2⁻³ = N₀ / 8 (12,5 %).'},
+ {q:'Qaysi nurlanishning o‘tuvchanlik qobiliyati eng katta?',o:['Alfa','Beta','Gamma','Hammasi bir xil'],a:2,e:'Alfa nurlarni qog‘oz, betani alyuminiy to‘sadi; gamma uchun qalin qo‘rg‘oshin yoki beton kerak.'},
+ {q:'Deyteriy yadrosining massa defekti 0,0024 m.a.b. Bog‘lanish energiyasi taxminan qancha? (1 m.a.b. ↔ 931,5 MeV)',o:['0,22 MeV','2,2 MeV','22 MeV','931 MeV'],a:1,e:'Eb = 0,0024 · 931,5 ≈ 2,2 MeV.'}];
+const QS_REAK=[
+ {q:'Bitta uran-235 yadrosi bo‘linganda taxminan qancha energiya ajraladi?',o:['2 MeV','20 MeV','200 MeV','2000 MeV'],a:2,e:'Bitta bo‘linishda ~200 MeV energiya ajraladi.'},
+ {q:'Reaktorda boshqariladigan zanjir reaksiyada neytronlarning ko‘payish koeffitsiyenti k qanday bo‘ladi?',o:['k < 1','k = 1','k = 2','k > 3'],a:1,e:'k = 1 da har bir avloddagi neytronlar soni o‘zgarmaydi, quvvat barqaror.'},
+ {q:'Yadro reaktoridagi boshqaruv sterjenlari (bor, kadmiy) vazifasi nima?',o:['Neytronlarni yutish','Neytronlarni tezlashtirish','Issiqlikni olib ketish','Yoqilg‘i bo‘lish'],a:0,e:'Sterjenlar neytronlarni yutib, k ni boshqaradi.'},
+ {q:'Sekinlatgich (moderator – suv, grafit) nima uchun kerak?',o:['Neytronlarni sekinlashtirish uchun','Uranni sovutish uchun','Radiatsiyani to‘sish uchun','Elektr ishlab chiqarish uchun'],a:0,e:'Sekin (issiqlik) neytronlar uran-235 ni samaraliroq bo‘ladi.'},
+ {q:'¹⁴₇N + ⁴₂He → ¹⁷₈O + X reaksiyasida X qanday zarra?',o:['Neytron','Proton','Elektron','Alfa zarra'],a:1,e:'A: 14 + 4 − 17 = 1; Z: 7 + 2 − 8 = 1 → ¹₁H, ya’ni proton.'},
+ {q:'Termoyadro sintezi uchun qanday shart zarur?',o:['Juda past harorat','Juda yuqori harorat (o‘n millionlab kelvin)','Kuchli magnit maydon yetarli','Neytronlar oqimi'],a:1,e:'Yadrolar elektr itarilishini yengishi uchun juda katta tezlik, ya’ni yuqori harorat kerak.'},
+ {q:'Quyosh energiyasining manbai nima?',o:['Uranning bo‘linishi','Vodorodning geliyga sintezi','Kimyoviy yonish','Radioaktiv yemirilish'],a:1,e:'Quyosh markazida vodorod yadrolari geliyga birikadi.'}];
+const DEF_LESSONS=[
+ {id:1,t:'Fotoeffekt hodisasi va uning qonunlari',d:'Gers, Stoletov, Lenard; uchta qonun',p:['Fotoeffekt – yorug‘lik ta’sirida moddadan elektronlarning chiqishi.','1-qonun: effekt faqat chastota qizil chegaradan (ν₀) katta bo‘lganda kuzatiladi.','2-qonun: elektronlarning maksimal kinetik energiyasi chastotaga bog‘liq, intensivlikka emas.','3-qonun: effekt amalda inersiyasiz (kechikish taxminan 10⁻⁹ s dan kam).','Intensivlik chiqayotgan elektronlar soniga (fototokka) ta’sir qiladi.']},
+ {id:2,t:'Eynshteyn tenglamasi',d:'Foton modeli, chiqish ishi, qizil chegara',p:['Yorug‘lik energiyasi hν bo‘lgan fotonlar oqimi: E = hν.','Eynshteyn tenglamasi: hν = φ + Ek,max (φ – chiqish ishi).','Qizil chegara: ν₀ = φ / h, λ₀ = hc / φ.','Qulay munosabat: hc ≈ 1240 eV·nm, shuning uchun E (eV) = 1240 / λ (nm).','Namuna: natriy (φ ≈ 2,3 eV) uchun λ₀ ≈ 540 nm.']},
+ {id:3,t:'Volt-amper xarakteristika',d:'To‘yinish toki va to‘xtatuvchi kuchlanish',p:['Anod kuchlanishi ortganda fototok to‘yinish qiymatiga yetadi.','To‘yinish toki yorug‘lik intensivligiga (fotonlar soniga) proporsional.','Teskari kuchlanish tokni to‘xtatadi: eUt = Ek,max.','To‘xtatuvchi kuchlanish chastotaga bog‘liq, intensivlikka bog‘liq emas.','Ut(ν) grafigi og‘ishining qiymati h/e ga teng.']},
+ {id:4,t:'Foton va uning impulsi',d:'Foton xossalari, impuls, yorug‘lik bosimi',p:['Foton – elektromagnit maydon energiyasining kvanti, tinch massasi nol.','Foton impulsi: p = hν / c = h / λ.','Yorug‘lik bosimi: P = (1 + ρ) I / c (ρ – qaytarish koeffitsiyenti).','Interferensiyada yorug‘lik to‘lqin xossasini, fotoeffektda zarra xossasini ko‘rsatadi (dualizm).']},
+ {id:5,t:'Fotoeffektning qo‘llanilishi',d:'Fotoelement, quyosh batareyasi, datchiklar',p:['Fotoelementlar yorug‘lik signalini elektr signaliga aylantiradi.','Quyosh batareyalari ichki fotoeffekt (fotovoltaik effekt) asosida yorug‘lik energiyasini elektr energiyasiga aylantiradi.','Avtomatik eshiklar, yoritish datchiklari va raqamli kamera sensorlari yorug‘likka sezgir elementlarga asoslangan.']},
+ {id:6,t:'Atom tuzilishi. Rezerford tajribasi',d:'Tomson modeli, alfa zarralar sochilishi, planetar model',p:['Tomson modeli: atom – musbat zaryadlangan shar, elektronlar uning ichida joylashgan.','Rezerford tajribasi (1911): alfa zarralar yupqa oltin folgaga yo‘naltirildi.','Zarralarning ko‘pchiligi og‘masdan o‘tdi, juda kam qismi katta burchakka (hatto orqaga) qaytdi.','Xulosa: atomning deyarli butun massasi va musbat zaryadi kichik yadroda to‘plangan.','O‘lchamlar: atom ~10⁻¹⁰ m, yadro ~10⁻¹⁵ m.','Planetar model: elektronlar yadro atrofida aylanadi.','Kamchiligi: klassik fizikaga ko‘ra aylanayotgan elektron nurlanib, yadroga qulashi kerak edi – atom barqaror bo‘lmasdi.']},
+ {id:7,t:'Bor postulatlari va vodorod spektri',d:'Statsionar holatlar, energiya sathlari, spektral seriyalar',p:['1-postulat: atom faqat statsionar holatlarda bo‘la oladi va bu holatlarda nurlanmaydi.','2-postulat: bir holatdan ikkinchisiga o‘tishda foton chiqariladi yoki yutiladi: hν = Ek − En.','Vodorod energiya sathlari: En = −13,6 eV / n² (n = 1, 2, 3, …).','Ionlanish energiyasi (n = 1 dan): 13,6 eV.','Layman seriyasi – n = 1 ga o‘tishlar (ultrabinafsha).','Balmer seriyasi – n = 2 ga o‘tishlar (ko‘rinadigan yorug‘lik, masalan 656 nm qizil chiziq).','Pashen seriyasi – n = 3 ga o‘tishlar (infraqizil).','Har bir element o‘ziga xos chiziqli spektrga ega – spektral tahlil shunga asoslangan.']},
+ {id:8,t:'Atom yadrosi. Bog‘lanish energiyasi',d:'Nuklonlar, izotoplar, yadro kuchlari, massa defekti',p:['Yadro protonlar va neytronlardan (nuklonlardan) tashkil topgan.','Z – protonlar soni (zaryad soni), N – neytronlar soni, A = Z + N – massa soni.','Izotoplar – Z bir xil, N har xil bo‘lgan yadrolar (masalan, ¹H, ²H, ³H).','Yadro kuchlari: juda kuchli, qisqa masofada (~10⁻¹⁵ m) ta’sir qiladi, zaryadga bog‘liq emas.','Massa defekti: Δm = Z·mp + N·mn − Myadro.','Bog‘lanish energiyasi: Eb = Δm·c²; 1 m.a.b. massaga 931,5 MeV energiya mos keladi.','Solishtirma bog‘lanish energiyasi temir atrofida eng katta (~8,8 MeV/nuklon) – shuning uchun og‘ir yadrolarning bo‘linishi va yengil yadrolarning sintezi energiya beradi.']},
+ {id:9,t:'Radioaktivlik',d:'Alfa, beta, gamma nurlanish, yemirilish qonuni',p:['Radioaktivlikni 1896-yilda A. Bekkerel kashf etgan; P. va M. Kyurilar poloniy va radiyni topgan.','Alfa yemirilish: ⁴₂He yadrosi chiqadi; A 4 ga, Z 2 ga kamayadi.','Beta-minus yemirilish: elektron chiqadi; Z 1 ga ortadi, A o‘zgarmaydi.','Gamma nurlanish: yuqori energiyali fotonlar; A va Z o‘zgarmaydi.','Yemirilish qonuni: N = N₀ · 2^(−t/T), T – yarim yemirilish davri.','Faollik: A = λN, λ = ln2 / T; birligi – bekkerel (1 Bk = 1 yemirilish/s).','Himoya: alfani qog‘oz, betani bir necha mm alyuminiy, gammani qalin qo‘rg‘oshin yoki beton to‘sadi.']},
+ {id:10,t:'Yadro reaksiyalari va yadro energetikasi',d:'Bo‘linish, zanjir reaksiya, AES, termoyadro sintezi',p:['Yadro reaksiyalarida zaryad soni va massa soni saqlanadi.','Uran-235 yadrosi neytron yutib ikki bo‘lakka bo‘linadi, ~200 MeV energiya va 2–3 ta neytron ajraladi.','Zanjir reaksiya: ajralgan neytronlar yangi bo‘linishlarni keltirib chiqaradi; buning uchun massa kritik massadan katta bo‘lishi kerak.','Ko‘payish koeffitsiyenti k: k = 1 – boshqariladigan reaksiya (reaktor), k > 1 – portlash.','AES qismlari: yoqilg‘i (uran), sekinlatgich (suv, grafit), boshqaruv sterjenlari (bor, kadmiy), issiqlik tashuvchi, himoya qobig‘i.','Termoyadro sintezi: yengil yadrolar birikadi, masalan ²H + ³H → ⁴He + n + 17,6 MeV.','Sintez uchun o‘n millionlab kelvin harorat kerak; Quyosh va yulduzlar energiyasi shu jarayondan.']}];
+const DEF_TESTS=[{id:1,t:'Fotoelektrik effekt bo‘yicha test',min:0,q:QS},{id:2,t:'Atom tuzilishi va Bor nazariyasi',min:0,q:QS_ATOM},{id:3,t:'Atom yadrosi va radioaktivlik',min:0,q:QS_YADRO},{id:4,t:'Yadro reaksiyalari va energetika',min:0,q:QS_REAK}];
+const DEF_FORMULAS=[
+ ['Fotoeffekt','E = hν = hc / λ','Foton energiyasi'],['Fotoeffekt','hν = φ + Ek,max','Eynshteyn tenglamasi'],['Fotoeffekt','ν₀ = φ / h,  λ₀ = hc / φ','Qizil chegara'],['Fotoeffekt','eUt = Ek,max = mv²max / 2','To‘xtatuvchi kuchlanish'],['Fotoeffekt','p = hν / c = h / λ','Foton impulsi'],['Fotoeffekt','E (eV) ≈ 1240 / λ (nm)','Tez hisoblash uchun (hc ≈ 1240 eV·nm)'],['Fotoeffekt','P = (1 + ρ) I / c','Yorug‘lik bosimi'],
+ ['Atom','En = −13,6 eV / n²','Vodorod atomining energiya sathlari'],['Atom','hν = Ek − En','Borning ikkinchi postulati (foton chiqishi/yutilishi)'],['Atom','1/λ = R (1/n² − 1/k²)','Ridberg formulasi, R ≈ 1,097·10⁷ m⁻¹'],['Atom','rn = n² · 0,53·10⁻¹⁰ m','Vodorodda n-orbita radiusi'],
+ ['Yadro','A = Z + N','Massa soni'],['Yadro','Δm = Z·mp + N·mn − Mya','Massa defekti'],['Yadro','Eb = Δm · c²','Bog‘lanish energiyasi'],['Yadro','1 m.a.b. ↔ 931,5 MeV','Massa–energiya munosabati'],['Yadro','N = N₀ · 2^(−t/T)','Radioaktiv yemirilish qonuni'],['Yadro','A = λN,  λ = ln2 / T ≈ 0,693 / T','Faollik va yemirilish doimiysi'],
+ ['Doimiylar','h = 6,63·10⁻³⁴ J·s','Plank doimiysi'],['Doimiylar','c = 3·10⁸ m/s','Yorug‘likning vakuumdagi tezligi'],['Doimiylar','e = 1,6·10⁻¹⁹ C','Elementar zaryad'],['Doimiylar','1 eV = 1,6·10⁻¹⁹ J','Elektronvolt'],['Doimiylar','me = 9,11·10⁻³¹ kg','Elektron massasi'],['Doimiylar','mp ≈ 1,00728 m.a.b.,  mn ≈ 1,00866 m.a.b.','Proton va neytron massasi']
+].map(([g,f,d],i)=>({id:i+1,g,f,d}));
+/* Standart parollar (xesh): sinf – fizika11, o'qituvchi – ustoz2025 */
+const DEF_CFG={sp:'4b27fed08dd123402d105d0d432da3e384baddfa3abcbb8a86480adc24c57af2',tp:'215e981bea316b0f6255ef3c548dbd788f20fbc26b1a56ef0e05e5f49919fc2f',h:1,mode:'class'};
+const CV=2; /* mazmun versiyasi: yangi standart mavzular qo'shilganda oshiriladi */
+const PHI={Natriy:2.3,Seziy:2.1,Kaliy:2.3,Rux:4.3,Mis:4.7};
+const ISO={'Yod-131':[8,'kun'],'Radon-222':[3.8,'kun'],'Kobalt-60':[5.27,'yil'],'Uglerod-14':[5730,'yil'],'Uran-238':[4.47e9,'yil']};
+
+/* ===================== Holat ===================== */
+const CLOUD=!!(FIREBASE&&FIREBASE.projectId);
+let lessons=store.get('lessons2',clone(DEF_LESSONS)),tests=store.get('tests3',clone(DEF_TESTS)),formulas=store.get('form3',null)||clone(DEF_FORMULAS),cfg=store.get('cfg3',null),studs=store.get('studs3',[]),results=store.get('results3',[]),accounts=store.get('acc3',[]);
+let role=store.get('role3',null),me=store.get('me3',null),sess=store.get('sess3',null),done=store.get('done2',[]),myres=store.get('myres3',[]);
+let tab='darslar',lr='student',edit=null,quiz=null,filt={c:'',t:''},fq='',newCreds=[],cfgLoaded=!CLOUD,db=null,auth=null,tUser=null,unsub=[],secApp=null;
+let simMode='foto',sim={m:'Natriy',l:400,i:60},dec={iso:'Yod-131',k:1};const DOTS=shuffle([...Array(100).keys()]);
+
+function saveContent(){store.set('lessons2',lessons);store.set('tests3',tests);store.set('form3',formulas);if(CLOUD&&tUser)db.doc('meta/content').set({lessons,tests,formulas,cv:CV}).catch(fail)}
+function saveCfg(){store.set('cfg3',cfg);if(CLOUD&&tUser)db.doc('meta/cfg').set({sp:cfg.sp,mode:cfg.mode}).catch(fail)}
+function saveResult(r){myres.push(r);store.set('myres3',myres);if(CLOUD)db.collection('results').doc(r.id).set(r).catch(fail);else{results.push(r);store.set('results3',results)}}
+function saveStudent(rec){if(CLOUD)db.collection('students').doc(rec.k).set(rec).catch(fail);else{const i=studs.findIndex(x=>x.k===rec.k);if(i<0)studs.push(rec);else studs[i]=rec;store.set('studs3',studs)}}
+function delResults(ids){if(CLOUD){for(let i=0;i<ids.length;i+=400){const b=db.batch();ids.slice(i,i+400).forEach(id=>b.delete(db.collection('results').doc(id)));b.commit().catch(fail)}}else{results=results.filter(r=>!ids.includes(r.id));store.set('results3',results);render()}}
+function fail(e){console.error(e);$('#net').innerHTML=`<div class="note">Server bilan aloqa xatosi: ${esc(e.code||e.message||e)}</div>`}
+/* Eski ma'lumotga yangi standart mavzu/testlarni qo'shish (o'chirilganlarini qaytarmaydi – bir marta ishlaydi) */
+function migrate(){const L=new Set(lessons.map(l=>l.id)),T=new Set(tests.map(t=>t.id));DEF_LESSONS.forEach(l=>{if(l.id>5&&!L.has(l.id))lessons.push(clone(l))});DEF_TESTS.forEach(t=>{if(t.id>1&&!T.has(t.id))tests.push(clone(t))});if(!formulas||!formulas.length)formulas=clone(DEF_FORMULAS)}
+
+/* ===================== O'quvchi hisoblari ===================== */
+function secAuth(){if(!secApp){secApp=firebase.initializeApp(FIREBASE,'sec');secApp.auth().setPersistence(firebase.auth.Auth.Persistence.NONE)}return secApp.auth()}
+async function makeCloudUser(login,pw){const email=`${login}.${Date.now().toString(36)}@${STUDENT_DOMAIN}`,cr=await secAuth().createUserWithEmailAndPassword(email,pw),u=cr.user.uid;await secAuth().signOut();return {uid:u,email}}
+async function createAccount(n,f,c){
+ const k=keyOf(n,f,c);if(accounts.some(a=>a.on&&a.k===k))return {err:'bunday o‘quvchi bor'};
+ const base=(translit(f)+'.'+translit(n)).replace(/^\.|\.$/g,'')||'oquvchi';let login=base,i=2;while(accounts.some(a=>a.on&&a.login===login))login=base+i++;
+ const pw=genPw();let a;
+ if(CLOUD){const u=await makeCloudUser(login,pw);a={uid:u.uid,email:u.email,login,k,n,f,c,on:true,ts:Date.now()};await db.collection('accounts').doc(a.uid).set(a);await db.doc('logins/'+login).set({email:a.email,uid:a.uid});accounts.push(a)}
+ else{a={id:rid(),login,k,n,f,c,ph:await hash(pw),on:true,ts:Date.now()};accounts.push(a);store.set('acc3',accounts)}
+ return {login,pw,n,f,c};
+}
+async function resetAccount(a){const pw=genPw();
+ if(CLOUD){const u=await makeCloudUser(a.login,pw),nu={...a,uid:u.uid,email:u.email,ts:Date.now()};await db.collection('accounts').doc(nu.uid).set(nu);await db.collection('accounts').doc(a.uid).update({on:false});await db.doc('logins/'+a.login).set({email:u.email,uid:u.uid})}
+ else{a.ph=await hash(pw);store.set('acc3',accounts)}
+ newCreds=[{login:a.login,pw,n:a.n,f:a.f,c:a.c}];render()}
+async function deleteAccount(a){if(CLOUD){await db.collection('accounts').doc(a.uid).update({on:false});await db.doc('logins/'+a.login).delete()}else{accounts=accounts.filter(x=>x!==a);store.set('acc3',accounts);render()}}
+function printCreds(){const w=open('','_blank');if(!w){alert('Brauzer yangi oynani to‘sib qo‘ydi. Ruxsat bering va qayta bosing.');return}
+ w.document.write(`<!doctype html><meta charset="utf-8"><title>Loginlar</title><style>body{font:14px system-ui,sans-serif;margin:10mm}.c{display:inline-block;width:88mm;border:1px dashed #888;padding:4mm;margin:2mm;vertical-align:top;line-height:1.6}b{font-size:15px}</style>`+newCreds.map(x=>`<div class="c"><b>${esc(x.f+' '+x.n)}</b> (${esc(x.c)})<br>Sayt: ${esc(location.origin+location.pathname)}<br>Login: <b>${esc(x.login)}</b><br>Parol: <b>${esc(x.pw)}</b></div>`).join(''));
+ w.document.close();w.focus();w.print()}
+
+/* ===================== Mavzular ===================== */
+function lform(l){return `<form class="card" id="ls" data-id="${l?l.id:''}"><b>${l?'Mavzuni tahrirlash':'Yangi mavzu qo‘shish'}</b><label class="f">Mavzu nomi<input type="text" name="t" value="${l?esc(l.t):''}" required></label><label class="f">Qisqa tavsif<input type="text" name="d" value="${l?esc(l.d||''):''}"></label><label class="f">Mazmun (har bir band yangi qatordan)<textarea name="p" rows="5">${l?esc((l.p||[]).join('\n')):''}</textarea></label><button class="btn">Saqlash</button>${l?' <button type="button" class="btn ghost" data-cancel="1">Bekor qilish</button>':''}</form>`}
+function darslar(){
+ const T=role==='teacher',dn=done.filter(id=>lessons.some(l=>l.id===id)).length,p=lessons.length?Math.round(dn/lessons.length*100):0;
+ let h='<h2>Mavzular</h2>';
+ h+=T?`<details class="card" data-k="newl"><summary><b>+ Yangi mavzu qo‘shish</b></summary>${lform(null).replace('class="card"','')}</details>`:`<div class="mute">Jarayon: ${dn} / ${lessons.length} mavzu o‘rganildi</div><div class="bar"><i style="width:${p}%"></i></div>`;
+ if(!lessons.length)h+='<p class="mute">Hozircha mavzu yo‘q.</p>';
+ h+=lessons.map((l,i)=>{if(T&&edit===l.id)return lform(l);const d=done.includes(l.id);return `<details class="card" data-k="l${l.id}"><summary><b>${d&&!T?'✓ ':''}${esc(l.t)}</b><span class="mute">${esc(l.d||'')}</span></summary>${l.p&&l.p.length?`<ul>${l.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="mute">Mazmun keyin qo‘shiladi.</p>'}${T?`<button class="btn ghost sm" data-edit-l="${l.id}">Tahrirlash</button> <button class="btn ghost sm" data-mv="${l.id}:-1" ${i?'':'disabled'} aria-label="Yuqoriga">↑</button> <button class="btn ghost sm" data-mv="${l.id}:1" ${i<lessons.length-1?'':'disabled'} aria-label="Pastga">↓</button> <button class="btn danger sm" data-del-l="${l.id}">O‘chirish</button>`:`<button class="btn ${d?'':'ghost'}" data-done="${l.id}">${d?'O‘rganildi ✓':'O‘rganildi deb belgilash'}</button>`}</details>`}).join('');
+ return h;
+}
+
+/* ===================== Formulalar ===================== */
+function flist(){const T=role==='teacher',q=fq.trim().toLowerCase(),L=formulas.filter(x=>!q||(x.g+' '+x.f+' '+x.d).toLowerCase().includes(q)),G=[...new Set(L.map(x=>x.g))];
+ if(!L.length)return '<p class="mute">Hech narsa topilmadi.</p>';
+ return G.map(g=>`<h3>${esc(g)}</h3><div class="card">${L.filter(x=>x.g===g).map(x=>`<div class="fr"><code>${esc(x.f)}</code><span class="mute">${esc(x.d)}</span>${T?`<button class="btn danger sm" data-del-f="${x.id}" aria-label="Formulani o‘chirish">✕</button>`:''}</div>`).join('')}</div>`).join('')}
+function formulalar(){const T=role==='teacher',G=[...new Set(formulas.map(x=>x.g))];
+ return `<h2>Formulalar</h2><input type="search" id="fq" placeholder="Qidirish: masalan, foton, yadro, Plank" aria-label="Formulalarni qidirish" value="${esc(fq)}" style="width:100%">`
+ +(T?`<details class="card" data-k="newf" style="margin-top:10px"><summary><b>+ Formula qo‘shish</b></summary><form id="fadd"><label class="f">Bo‘lim<input type="text" name="g" list="fgroups" required placeholder="masalan, Yadro"></label><datalist id="fgroups">${G.map(g=>`<option value="${esc(g)}">`).join('')}</datalist><label class="f">Formula<input type="text" name="f" required placeholder="E = mc²"></label><label class="f">Izoh<input type="text" name="d"></label><button class="btn">Qo‘shish</button></form></details>`:'')
+ +`<div id="flist">${flist()}</div>`}
+
+/* ===================== Testlar ===================== */
+function qform(id){return `<form data-qf="1" data-t="${id}" style="margin-top:10px"><b>Savol qo‘shish</b><label class="f">Savol<input type="text" name="q" required></label>${[0,1,2,3].map(i=>`<label class="f">Variant ${i+1}${i>1?' (ixtiyoriy)':''}<input type="text" name="o${i}" ${i<2?'required':''}></label>`).join('')}<label class="f">To‘g‘ri javob<select name="a">${[1,2,3,4].map(i=>`<option value="${i-1}">${i}-variant</option>`).join('')}</select></label><label class="f">Tushuntirish (ixtiyoriy)<input type="text" name="e"></label><div class="err" data-qerr></div><button class="btn">Savolni qo‘shish</button></form>`}
+function teacherTest(t){return `<details class="card" data-k="t${t.id}"><summary><b>${esc(t.t)}</b><span class="mute">${t.q.length} savol${t.min?` · ${t.min} daqiqa`:' · vaqt cheklanmagan'}</span></summary>
+ <form data-tset="${t.id}" class="tools"><input type="text" name="t" value="${esc(t.t)}" aria-label="Test nomi" required style="flex:1;min-width:180px"><label class="mute">Vaqt (daq., 0 – cheklanmagan) <input type="number" name="min" min="0" max="180" value="${t.min||0}" style="width:80px"></label><button class="btn ghost sm">Saqlash</button></form>
+ <ol>${t.q.map((x,i)=>`<li>${esc(x.q)} <span class="mute">(to‘g‘ri: ${esc(x.o[x.a])})</span><button class="btn danger sm" data-del-q="${t.id}:${i}" aria-label="Savolni o‘chirish">✕</button></li>`).join('')}</ol>${qform(t.id)}<div style="margin-top:10px"><button class="btn ghost" data-open-t="${t.id}" ${t.q.length?'':'disabled'}>Sinab ko‘rish</button> <button class="btn danger" data-del-t="${t.id}">Testni o‘chirish</button></div></details>`}
+function testlar(){
+ if(quiz)return quizView();
+ const T=role==='teacher';let h='<h2>Testlar</h2>';
+ if(T)h+=`<form class="card row" id="nt2"><input type="text" id="ntn" placeholder="Yangi test nomi" aria-label="Yangi test nomi" required style="flex:1"><button class="btn">Test yaratish</button></form>`;
+ if(!tests.length)h+='<p class="mute">Hozircha test yo‘q.</p>';
+ h+=tests.map(t=>{if(T)return teacherTest(t);const mine=myres.filter(r=>r.tid===t.id),best=mine.length?Math.max(...mine.map(pct)):null;
+  return `<div class="card row"><div><b>${esc(t.t)}</b><div class="mute">${t.q.length} savol${t.min?` · ${t.min} daqiqa`:''}${best!==null?` · eng yaxshi natija: ${best}%`:''}</div></div>${t.q.length?`<button class="btn" data-open-t="${t.id}">${mine.length?'Qayta topshirish':'Boshlash'}</button>`:'<span class="mute">Savol yo‘q</span>'}</div>`}).join('');
+ return h;
+}
+function startQuiz(t){const T=clone(t);quiz={t:T,ord:shuffle(T.q.map((_,i)=>i)).map(i=>({i,o:shuffle(T.q[i].o.map((_,j)=>j))})),end:T.min?Date.now()+T.min*60000:0,done:false,warn:false};render();scrollTo(0,0)}
+function quizView(){const t=quiz.t;
+ return `<button class="btn ghost" data-back="1">← Testlar ro‘yxati</button><h2 style="margin-top:12px">${esc(t.t)}</h2>${quiz.end&&!quiz.done?'<div class="timer" id="tm"></div>':''}<form id="quiz">${quiz.ord.map((x,k)=>{const q=t.q[x.i];return `<div class="card q"><b>${k+1}. ${esc(q.q)}</b>${x.o.map(j=>`<label><input type="radio" name="q${k}" value="${j}"> ${esc(q.o[j])}</label>`).join('')}<div class="mute" id="fb${k}"></div></div>`}).join('')}<div class="err" id="qwarn"></div><button class="btn" id="qsub">Tekshirish</button> <span id="score"></span></form>`}
+function gradeQuiz(force){
+ if(!quiz||quiz.done)return;const f=$('#quiz');if(!f)return;const t=quiz.t;
+ const ans=quiz.ord.map((x,k)=>{const c=f.querySelector(`input[name=q${k}]:checked`);return c?+c.value:null});
+ const empty=ans.filter(a=>a===null).length;
+ if(!force&&empty&&!quiz.warn){quiz.warn=true;$('#qwarn').textContent=`${empty} ta savolga javob berilmadi. Baribir topshirish uchun «Tekshirish»ni yana bosing.`;return}
+ quiz.done=true;let s=0;
+ quiz.ord.forEach((x,k)=>{const q=t.q[x.i],a=ans[k],ok=a===q.a;if(ok)s++;
+  $('#fb'+k).innerHTML=(a===null?'<span class="bad">Javob tanlanmadi.</span> ':ok?'<span class="ok">To‘g‘ri.</span> ':`<span class="bad">Noto‘g‘ri.</span> To‘g‘ri javob: <b>${esc(q.o[q.a])}</b>. `)+esc(q.e||'')});
+ f.querySelectorAll('input').forEach(i=>i.disabled=true);$('#qsub').remove();$('#qwarn').textContent=force?'Vaqt tugadi, test avtomatik topshirildi.':'';const tm=$('#tm');if(tm)tm.remove();
+ const n=t.q.length,p=Math.round(s/n*100);
+ $('#score').innerHTML=`<b>Natija: ${s} / ${n} (${p}%)</b> `+(role==='student'?'':'<span class="mute">(o‘qituvchi natijasi saqlanmaydi)</span> ')+`<button type="button" class="btn ghost" data-retry="1">Qayta urinish</button>`;
+ if(role==='student'){const r={id:rid(),k:me.k,n:me.n,f:me.f,c:me.c,s,t:n,tid:t.id,tn:t.t,ts:Date.now()};if(me.uid)r.uid=me.uid;saveResult(r)}
+ $('#score').scrollIntoView({behavior:'smooth',block:'center'});
+}
+setInterval(()=>{if(!quiz||quiz.done||!quiz.end)return;const left=Math.max(0,Math.round((quiz.end-Date.now())/1000)),el=$('#tm');
+ if(el){el.textContent=`Qolgan vaqt: ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;el.className='timer'+(left<=60?' bad':'')}
+ if(left<=0)gradeQuiz(true)},1000);
+
+/* ===================== Simulyatsiyalar ===================== */
+function simView(){
+ return `<h2>Simulyatsiyalar</h2><div class="seg" role="group" aria-label="Simulyatsiya turi"><button data-sim="foto" aria-pressed="${simMode==='foto'}">Fotoeffekt</button><button data-sim="decay" aria-pressed="${simMode==='decay'}">Radioaktiv yemirilish</button></div><div style="margin-top:12px">${simMode==='foto'?fotoView():decayView()}</div>`}
+function col(l){return l<380?'hsl(270,25%,62%)':`hsl(${Math.round(270-(l-380)/320*270)},85%,52%)`}
+function fotoView(){
+ return `<p class="mute">Metall, to‘lqin uzunligi va intensivlikni o‘zgartiring. Qiymatlar Eynshteyn tenglamasi bo‘yicha hisoblanadi (taxminiy chiqish ishi).</p>
+ <div class="card"><label>Metall <select id="sm">${Object.keys(PHI).map(m=>`<option ${m===sim.m?'selected':''}>${m}</option>`).join('')}</select></label> <span class="mute" id="red"></span>
+ <div style="margin-top:12px"><label for="sl">To‘lqin uzunligi: <b id="slv"></b> nm</label><div class="spec"></div><input type="range" id="sl" min="200" max="700" step="5" value="${sim.l}"></div>
+ <div><label for="si">Intensivlik: <b id="siv"></b>%</label><input type="range" id="si" min="0" max="100" step="5" value="${sim.i}"></div>
+ <svg viewBox="0 0 320 150" role="img" aria-label="Foton nurlari va metalldan chiqayotgan elektronlar" id="sv"></svg>
+ <div class="grid" id="so"></div></div><div class="card"><b>Tadqiqot topshirig‘i</b><ol><li>Natriyni tanlab, to‘lqin uzunligini 700 nm dan kamaytiring: elektronlar qaysi to‘lqin uzunligida paydo bo‘ladi? (qizil chegara)</li><li>λ = 400 nm qilib, intensivlikni oshiring: nima o‘zgaradi, nima o‘zgarmaydi?</li><li>Ruxni tanlab, 400 nm da sinab ko‘ring. Nima uchun natija boshqacha?</li><li>Maksimal kinetik energiya va to‘xtatuvchi kuchlanishni yozib oling.</li></ol></div>`}
+function fotoUpdate(){
+ const phi=PHI[sim.m],E=1239.84/sim.l,ek=Math.max(0,E-phi),n=ek>0?Math.round(sim.i/10):0,c=col(sim.l);
+ $('#slv').textContent=sim.l;$('#siv').textContent=sim.i;$('#red').textContent=`qizil chegara λ₀ ≈ ${Math.round(1239.84/phi)} nm`;
+ const xs=[40,100,160,220,280];
+ let s=`<rect x="0" y="8" width="320" height="16" fill="${c}" opacity="${(0.15+sim.i/100*0.85).toFixed(2)}"/><rect x="0" y="112" width="320" height="14" fill="var(--mute)" opacity=".6"/>`;
+ s+=xs.map(x=>`<line x1="${x}" y1="26" x2="${x}" y2="110" stroke="${c}" stroke-width="2" stroke-dasharray="4 3" opacity="${sim.i?0.8:0.15}"/>`).join('');
+ if(n){const h=14+Math.sqrt(ek/4.4)*70;const k=Math.min(n,5);for(let j=0;j<k;j++)s+=`<circle cx="${xs[j]+10}" cy="${(108-h).toFixed(0)}" r="5" fill="var(--acc)"/>`}
+ $('#sv').innerHTML=s;
+ $('#so').innerHTML=`<div class="stat"><span class="mute">Foton energiyasi</span><b>${E.toFixed(2)} eV</b></div><div class="stat"><span class="mute">Chiqish ishi</span><b>${phi} eV</b></div><div class="stat"><span class="mute">Maks. kinetik energiya</span><b>${ek.toFixed(2)} eV</b></div><div class="stat"><span class="mute">To‘xtatuvchi kuchlanish</span><b>${ek.toFixed(2)} V</b></div><div class="stat" style="grid-column:1/-1"><b class="${ek>0?'ok':'bad'}">${ek>0?'Fotoeffekt bor: '+(sim.i?'elektronlar chiqmoqda':'intensivlik nol'):'Fotoeffekt yo‘q: foton energiyasi chiqish ishidan kichik'}</b></div>`;
+}
+function decayView(){
+ return `<p class="mute">Izotopni tanlang va vaqtni o‘zgartiring. Har bir yarim yemirilish davrida (T) yadrolar soni ikki marta kamayadi: N = N₀ · 2^(−t/T).</p>
+ <div class="card"><label>Izotop <select id="diso">${Object.keys(ISO).map(m=>`<option ${m===dec.iso?'selected':''}>${m}</option>`).join('')}</select></label> <span class="mute" id="dT"></span>
+ <div style="margin-top:12px"><label for="dk">Vaqt: <b id="dkv"></b></label><input type="range" id="dk" min="0" max="5" step="0.05" value="${dec.k}"></div>
+ <svg viewBox="0 0 320 160" role="img" aria-label="Qolgan yadrolar ulushining vaqtga bog‘liqlik grafigi" id="dsv"></svg>
+ <svg viewBox="0 0 100 100" class="dots" role="img" aria-label="100 ta yadro: yemirilganlari xira" id="ddots"></svg>
+ <div class="grid" id="dso"></div></div>
+ <div class="card"><b>Tadqiqot topshirig‘i</b><ol><li>Vaqtni T, 2T, 3T ga qo‘ying. Har safar qancha yadro qoladi?</li><li>Yod-131 uchun 24 kundan keyin necha foiz qoladi? Formula bilan tekshiring.</li><li>Yadrolarni ko‘rsatuvchi nuqtalarga qarang: qaysi yadro yemirilishini oldindan aytib bo‘ladimi?</li><li>Nima uchun uglerod-14 qadimiy topilmalar yoshini aniqlashda ishlatiladi?</li></ol></div>`}
+function fmtT(v,u){const r=v>=1e6?v.toExponential(2).replace('e+',' · 10^'):v>=100?Math.round(v).toLocaleString('uz-UZ'):(+v.toFixed(2)).toLocaleString('uz-UZ');return r+' '+u}
+function decayUpdate(){
+ const [T,u]=ISO[dec.iso],k=dec.k,f=Math.pow(2,-k),N0=1e6,left=Math.round(100*f);
+ $('#dT').textContent=`T = ${fmtT(T,u)}`;$('#dkv').textContent=`${fmtT(k*T,u)} (${(+k.toFixed(2)).toLocaleString('uz-UZ')} T)`;
+ const X=x=>30+x/5*280,Y=y=>135-y*120;let p='';for(let x=0;x<=5.001;x+=0.05)p+=(p?'L':'M')+X(x).toFixed(1)+' '+Y(Math.pow(2,-x)).toFixed(1);
+ let s=`<line x1="30" y1="135" x2="312" y2="135" stroke="var(--mute)"/><line x1="30" y1="10" x2="30" y2="135" stroke="var(--mute)"/>`;
+ for(let i=1;i<=5;i++)s+=`<line x1="${X(i)}" y1="135" x2="${X(i)}" y2="139" stroke="var(--mute)"/><text x="${X(i)}" y="151" font-size="10" text-anchor="middle" fill="var(--mute)">${i}T</text>`;
+ [1,.5,.25].forEach(y=>{s+=`<line x1="30" y1="${Y(y)}" x2="312" y2="${Y(y)}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="26" y="${Y(y)+3}" font-size="9" text-anchor="end" fill="var(--mute)">${y===1?'N₀':y===.5?'N₀/2':'N₀/4'}</text>`});
+ s+=`<path d="${p}" fill="none" stroke="var(--acc)" stroke-width="2.5"/><line x1="${X(k)}" y1="${Y(f)}" x2="${X(k)}" y2="135" stroke="var(--bad)" stroke-dasharray="3 3"/><circle cx="${X(k)}" cy="${Y(f)}" r="5" fill="var(--bad)"/>`;
+ $('#dsv').innerHTML=s;
+ $('#ddots').innerHTML=DOTS.map((o,i)=>`<circle cx="${(i%10)*10+5}" cy="${Math.floor(i/10)*10+5}" r="3.6" fill="${o<left?'var(--acc)':'var(--line)'}"/>`).join('');
+ $('#dso').innerHTML=`<div class="stat"><span class="mute">Qolgan ulush</span><b>${(f*100).toFixed(1).replace('.',',')}%</b></div><div class="stat"><span class="mute">Qolgan yadrolar (N₀ = 10⁶)</span><b>${Math.round(N0*f).toLocaleString('uz-UZ')}</b></div><div class="stat"><span class="mute">Yemirilgan</span><b>${Math.round(N0*(1-f)).toLocaleString('uz-UZ')}</b></div>`;
+}
+function simUpdate(){if(simMode==='foto')fotoUpdate();else decayUpdate()}
+
+/* ===================== Natijalar ===================== */
+function tbl(h,rows){return rows.length?`<div class="card scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x&&x.html?x.html:esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`:'<p class="mute">Hozircha ma’lumot yo‘q.</p>'}
+function filtered(){return results.filter(r=>(!filt.c||r.c===filt.c)&&(!filt.t||r.tn===filt.t))}
+const sameStud=(r,s)=>r.k===s.k||(r.n===s.n&&r.f===s.f&&r.c===s.c);
+function natijalar(){
+ if(role==='student'){const my=CLOUD?myres:results.filter(r=>sameStud(r,me));
+  const avg=my.length?Math.round(my.reduce((a,r)=>a+pct(r),0)/my.length):0;
+  return `<h2>Mening natijalarim</h2>`+(my.length?`<div class="grid"><div class="stat"><span class="mute">Topshirilgan testlar</span><b>${my.length}</b></div><div class="stat"><span class="mute">O‘rtacha natija</span><b>${avg}%</b></div><div class="stat"><span class="mute">Eng yaxshi natija</span><b>${Math.max(...my.map(pct))}%</b></div></div><h3>Tarix</h3>`+tbl(['Sana','Test','Ball','%'],my.slice().reverse().map(r=>[dtt(r.ts),r.tn||'Test',r.s+' / '+r.t,pct(r)+'%'])):'<p class="mute">Hali test topshirmagansiz. «Testlar» bo‘limidan boshlang.</p>')}
+ const R=filtered(),avg=R.length?Math.round(R.reduce((a,r)=>a+pct(r),0)/R.length):0;
+ const base=cfg.mode==='personal'?accounts.filter(a=>a.on).map(a=>({...a,ts:(studs.find(s=>s.k===a.k)||{}).ts})):studs;
+ const classes=[...new Set([...base.map(s=>s.c),...results.map(r=>r.c)])].sort(),tnames=[...new Set(results.map(r=>r.tn))].sort();
+ const S=base.filter(s=>!filt.c||s.c===filt.c).sort((a,b)=>(a.c+a.f+a.n).localeCompare(b.c+b.f+b.n));
+ return `<h2>O‘quvchilar va natijalar</h2>${CLOUD?'':'<div class="note">Rejim: <b>faqat shu qurilma</b>. Boshqa qurilmalardagi o‘quvchilar natijasini ko‘rish uchun Firebase ulang (FIREBASE.md).</div>'}
+ <div class="tools"><select id="fc" aria-label="Sinf bo‘yicha"><option value="">Barcha sinflar</option>${classes.map(c=>`<option ${c===filt.c?'selected':''}>${esc(c)}</option>`).join('')}</select><select id="ft" aria-label="Test bo‘yicha"><option value="">Barcha testlar</option>${tnames.map(c=>`<option ${c===filt.t?'selected':''}>${esc(c)}</option>`).join('')}</select><button class="btn ghost sm" data-csv="1" ${R.length?'':'disabled'}>Excel (CSV) yuklab olish</button><button class="btn danger sm" data-clr="1" ${R.length?'':'disabled'}>Ko‘rsatilgan natijalarni o‘chirish</button></div>
+ <div class="grid"><div class="stat"><span class="mute">O‘quvchilar</span><b>${S.length}</b></div><div class="stat"><span class="mute">Topshirilgan testlar</span><b>${R.length}</b></div><div class="stat"><span class="mute">O‘rtacha natija</span><b>${avg}%</b></div></div>
+ <h3>Test natijalari</h3>`+tbl(['Familiya, ism','Sinf','Test','Sana','Ball','%',''],R.slice().sort((a,b)=>b.ts-a.ts).map(r=>[r.f+' '+r.n,r.c,r.tn||'Test',dtt(r.ts),r.s+' / '+r.t,{html:`<b class="${pct(r)>=80?'ok':pct(r)<50?'bad':'warn'}">${pct(r)}%</b>`},{html:`<button class="btn danger sm" data-del-r="${esc(r.id)}" aria-label="Natijani o‘chirish">✕</button>`}]))
+ +`<h3>O‘quvchilar</h3>`+tbl(['Familiya, ism','Sinf','Oxirgi kirish','Testlar','O‘rtacha'],S.map(s=>{const m=R.filter(r=>sameStud(r,s));return [s.f+' '+s.n,s.c,dtt(s.ts),m.length,m.length?Math.round(m.reduce((a,r)=>a+pct(r),0)/m.length)+'%':'—']}));
+}
+const csvq=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+function csv(){const R=filtered().slice().sort((a,b)=>a.ts-b.ts);
+ const lines=[['Familiya','Ism','Sinf','Test','Sana','Ball','Savollar','Foiz'].map(csvq).join(';'),...R.map(r=>[r.f,r.n,r.c,r.tn,dtt(r.ts),r.s,r.t,pct(r)].map(csvq).join(';'))];
+ download(`natijalar-${new Date().toISOString().slice(0,10)}.csv`,'﻿'+lines.join('\r\n'),'text/csv;charset=utf-8')}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+
+/* ===================== Sozlamalar ===================== */
+function accCard(){const A=accounts.filter(a=>a.on).sort((a,b)=>(a.c+a.f+a.n).localeCompare(b.c+b.f+b.n));
+ return `<div class="card"><b>O‘quvchi hisoblari</b> <span class="mute">(${A.length} ta)</span>
+ <p class="mute">${cfg.mode==='personal'?'O‘quvchilar shu loginlar bilan kiradi.':'Bu hisoblar «Shaxsiy login va parol» usuli yoqilganda ishlaydi.'} ${CLOUD?'':'Firebase ulanmagan: hisoblar faqat shu kompyuterda ishlaydi (masalan, sinfdagi umumiy kompyuter).'}</p>
+ <form id="accAdd"><label class="f">Sinf<input type="text" name="c" required placeholder="11-A"></label><label class="f">O‘quvchilar (har bir qatorga: Familiya Ism)<textarea name="list" rows="4" required placeholder="Valiyev Ali&#10;Karimova Dilnoza"></textarea></label><div class="err" id="accErr"></div><button class="btn" id="accBtn">Hisob yaratish</button></form>
+ ${newCreds.length?`<div class="note" style="margin-top:12px"><b>Yangi parollarni hozir saqlab oling!</b> Keyin ularni qayta ko‘rib bo‘lmaydi, faqat yangi parol berish mumkin.</div>`+tbl(['Familiya, ism','Sinf','Login','Parol'],newCreds.map(x=>[x.f+' '+x.n,x.c,x.login,{html:`<code>${esc(x.pw)}</code>`}]))+`<div class="tools"><button class="btn ghost sm" data-cred-csv="1">CSV yuklab olish</button><button class="btn ghost sm" data-cred-print="1">Kartochkalarni chop etish</button><button class="btn ghost sm" data-cred-hide="1">Yopish</button></div>`:''}
+ ${A.length?`<details data-k="acclist" style="margin-top:10px"><summary><b>Hisoblar ro‘yxati</b></summary>`+tbl(['Familiya, ism','Sinf','Login',''],A.map(a=>[a.f+' '+a.n,a.c,a.login,{html:`<button class="btn ghost sm" data-acc-reset="${esc(a.uid||a.id)}">Yangi parol</button> <button class="btn danger sm" data-acc-del="${esc(a.uid||a.id)}">O‘chirish</button>`}]))+`</details>`:''}</div>`}
+function sozlama(){const P=cfg.mode==='personal';return `<h2>Sozlamalar</h2>
+ <div class="note">Rejim: <b>${CLOUD?'Bulut (Firebase) – ma’lumotlar barcha qurilmalarda umumiy':'Faqat shu qurilma'}</b></div>
+ <form class="card" id="stm"><b>O‘quvchilar qanday kiradi?</b>
+ <label class="f r"><input type="radio" name="m" value="class" ${P?'':'checked'}><span>Umumiy sinf paroli – o‘quvchi ism, familiya va sinfini o‘zi yozadi (oson, lekin boshqa o‘quvchi nomidan kirish mumkin)</span></label>
+ <label class="f r"><input type="radio" name="m" value="personal" ${P?'checked':''}><span>Shaxsiy login va parol – har bir o‘quvchiga hisob yaratasiz (xavfsizroq, nazorat ishlari uchun)</span></label>
+ <div class="err" id="stmerr"></div><button class="btn">Saqlash</button> <span id="sm3" class="ok"></span></form>
+ ${accCard()}
+ <form class="card" id="st"><b>Parollar</b><label class="f">Yangi sinf paroli (umumiy parol usuli uchun, kamida 4 belgi)<input type="password" id="sp" autocomplete="new-password"></label>
+ ${CLOUD?'':`<label class="f">Yangi o‘qituvchi paroli (kamida 6 belgi)<input type="password" id="tp" autocomplete="new-password"></label><label class="f">Hozirgi o‘qituvchi paroli (tasdiqlash uchun)<input type="password" id="tp0" autocomplete="current-password" required></label>`}
+ <div class="err" id="sterr"></div><button class="btn">Saqlash</button> <span id="sm2" class="ok"></span>
+ <p class="mute">${CLOUD?'O‘qituvchi paroli Firebase hisobida. Uni o‘zgartirish uchun chiqib, kirish oynasidagi «Parolni tiklash» tugmasidan foydalaning.':'Parollar ochiq matn sifatida emas, xesh (SHA-256) ko‘rinishida saqlanadi.'}</p></form>
+ <div class="card"><b>Zaxira nusxa</b><p class="mute">Mavzular, testlar va formulalarni faylga saqlang yoki fayldan tiklang (masalan, boshqa kompyuterga ko‘chirish uchun).</p>
+ <button class="btn ghost" data-exp="1">Faylga saqlash (JSON)</button> <label class="btn ghost" style="display:inline-block">Fayldan tiklash<input type="file" id="imp" accept=".json,application/json" hidden></label> <span id="impm"></span></div>
+ <div class="card"><b>Standart holatga qaytarish</b><p class="mute">Mavzular, testlar va formulalar boshlang‘ich holatga qaytadi. O‘quvchilar natijalari o‘chmaydi.</p><button class="btn danger" data-reset="1">Standart mazmunni tiklash</button></div>`}
+
+/* ===================== Kirish ===================== */
+function loginView(){const st=lr==='student',P=cfg.mode==='personal';
+ if(!cfgLoaded)return '<p class="mute">Server bilan ulanmoqda…</p>';
+ let fields;
+ if(st&&P)fields=`<label class="f">Login (o‘qituvchi beradi)<input type="text" id="llog" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label class="f">Parol<input type="password" id="lp" autocomplete="current-password" required></label>`;
+ else if(st)fields=`<label class="f">Ism<input type="text" id="ln" autocomplete="given-name" required></label><label class="f">Familiya<input type="text" id="lfm" autocomplete="family-name" required></label><label class="f">Sinf (masalan, 11-A)<input type="text" id="lc" required></label><label class="f">Sinf paroli (o‘qituvchi beradi)<input type="password" id="lp" autocomplete="off" required></label>`;
+ else fields=(CLOUD?`<label class="f">Email<input type="email" id="lem" autocomplete="username" required></label>`:'')+`<label class="f">O‘qituvchi paroli<input type="password" id="lp" autocomplete="current-password" required></label>`;
+ return `<h2>Platformaga kirish</h2><div class="seg" role="group" aria-label="Kirish turi"><button data-lr="student" aria-pressed="${st}">O‘quvchi</button><button data-lr="teacher" aria-pressed="${!st}">O‘qituvchi</button></div><form class="card" id="lf" style="margin-top:12px">${fields}<div class="err" id="le"></div><button class="btn" id="lbtn">Kirish</button>${!st&&CLOUD?' <button type="button" class="btn ghost" data-reset-pw="1">Parolni tiklash</button>':''}</form>`}
+
+/* ===================== Umumiy ===================== */
+function tabsFor(){const b=[['darslar','Mavzular'],['formulalar','Formulalar'],['testlar','Testlar'],['sim','Simulyatsiya']];return role==='teacher'?[...b,['natijalar','O‘quvchilar va natijalar'],['sozlama','Sozlamalar']]:[...b,['natijalar','Natijalarim']]}
+function logout(){if(CLOUD&&auth&&auth.currentUser)auth.signOut();role=null;me=null;sess=null;quiz=null;newCreds=[];store.set('role3',null);store.set('me3',null);store.set('sess3',null)}
+function render(){
+ const open=[...document.querySelectorAll('details[data-k][open]')].map(d=>d.dataset.k);
+ $('#tabs').innerHTML=role?tabsFor().map(([k,n])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}>${n}</button>`).join(''):'';
+ $('#who').innerHTML=`<button class="btn ghost sm" data-theme-t="1" aria-label="Mavzu rangini almashtirish" title="Yorug‘ / qorong‘i">◐</button>`+(role?`<span class="mute">${role==='teacher'?'O‘qituvchi':esc(me.n+' '+me.f+', '+me.c)}</span> <button class="btn ghost sm" data-out="1">Chiqish</button>`:'');
+ $('#view').innerHTML=!role?loginView():({darslar,formulalar,testlar,sim:simView,natijalar,sozlama}[tab]||darslar)();
+ open.forEach(k=>{const d=document.querySelector(`details[data-k="${k}"]`);if(d)d.open=true});
+ if(role&&tab==='sim')simUpdate();
+}
+/* Bulutdan yangilik kelganda: foydalanuvchi yozayotgan yoki test yechayotgan bo'lsa, sahifani buzmaymiz */
+let pending=false;
+function softRender(){const a=document.activeElement;if((quiz&&!quiz.done&&tab==='testlar')||(a&&$('#view').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))){pending=true;return}pending=false;render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)softRender()},300));
+function sure(b){if(b.dataset.sure)return true;b.dataset.sure=1;const t=b.textContent;b.textContent='Tasdiqlash';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t}},4000);return false}
+function setTheme(t){if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}
+setTheme(store.get('theme',null));
+const accById=id=>accounts.find(a=>a.on&&(a.uid||a.id)===id);
+
+document.addEventListener('click',async e=>{
+ const g=a=>e.target.closest(a);let x;
+ if(x=g('[data-lr]')){lr=x.dataset.lr;render();return}
+ if(x=g('[data-sim]')){simMode=x.dataset.sim;render();return}
+ if(g('[data-theme-t]')){const dark=matchMedia('(prefers-color-scheme:dark)').matches,cur=document.documentElement.dataset.theme||(dark?'dark':'light'),n=cur==='dark'?'light':'dark';setTheme(n);store.set('theme',n);return}
+ if(x=g('[data-out]')){if(quiz&&!quiz.done&&!sure(x))return;logout();render();return}
+ if(x=g('[data-tab]')){if(quiz&&!quiz.done&&x.dataset.tab!=='testlar'&&!sure(x))return;if(x.dataset.tab!=='testlar'||quiz&&quiz.done)quiz=null;tab=x.dataset.tab;render();return}
+ if(x=g('[data-done]')){const id=+x.dataset.done;done=done.includes(id)?done.filter(y=>y!==id):[...done,id];store.set('done2',done);render();return}
+ if(x=g('[data-open-t]')){const t=tests.find(y=>y.id===+x.dataset.openT);if(t&&t.q.length)startQuiz(t);return}
+ if(x=g('[data-back]')){if(quiz&&!quiz.done&&!sure(x))return;quiz=null;render();return}
+ if(g('[data-retry]')){startQuiz(quiz.t);return}
+ if(role!=='teacher')return;
+ if(x=g('[data-edit-l]')){edit=+x.dataset.editL;render();return}
+ if(g('[data-cancel]')){edit=null;render();return}
+ if(x=g('[data-mv]')){const [id,d]=x.dataset.mv.split(':').map(Number),i=lessons.findIndex(l=>l.id===id),j=i+d;if(i>=0&&j>=0&&j<lessons.length){[lessons[i],lessons[j]]=[lessons[j],lessons[i]];saveContent();render()}return}
+ if(x=g('[data-del-l]')){if(sure(x)){const id=+x.dataset.delL;lessons=lessons.filter(l=>l.id!==id);saveContent();render()}return}
+ if(x=g('[data-del-t]')){if(sure(x)){const id=+x.dataset.delT;tests=tests.filter(t=>t.id!==id);saveContent();render()}return}
+ if(x=g('[data-del-q]')){if(sure(x)){const [id,i]=x.dataset.delQ.split(':').map(Number),t=tests.find(t=>t.id===id);if(t){t.q.splice(i,1);saveContent();render()}}return}
+ if(x=g('[data-del-f]')){if(sure(x)){formulas=formulas.filter(f=>f.id!==+x.dataset.delF);saveContent();$('#flist').innerHTML=flist()}return}
+ if(x=g('[data-del-r]')){if(sure(x))delResults([x.dataset.delR]);return}
+ if(x=g('[data-clr]')){if(sure(x))delResults(filtered().map(r=>r.id));return}
+ if(g('[data-csv]')){csv();return}
+ if(g('[data-cred-csv]')){download('loginlar.csv','﻿'+[['Familiya','Ism','Sinf','Login','Parol'].map(csvq).join(';'),...newCreds.map(x=>[x.f,x.n,x.c,x.login,x.pw].map(csvq).join(';'))].join('\r\n'),'text/csv;charset=utf-8');return}
+ if(g('[data-cred-print]')){printCreds();return}
+ if(g('[data-cred-hide]')){newCreds=[];render();return}
+ if(x=g('[data-acc-reset]')){const a=accById(x.dataset.accReset);if(a&&sure(x)){x.disabled=true;try{await resetAccount(a)}catch(er){fail(er)}}return}
+ if(x=g('[data-acc-del]')){const a=accById(x.dataset.accDel);if(a&&sure(x)){x.disabled=true;try{await deleteAccount(a)}catch(er){fail(er)}}return}
+ if(g('[data-exp]')){download(`fizika-zaxira-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify({v:2,lessons,tests,formulas},null,1),'application/json');return}
+ if(x=g('[data-reset]')){if(sure(x)){lessons=clone(DEF_LESSONS);tests=clone(DEF_TESTS);formulas=clone(DEF_FORMULAS);saveContent();render()}return}
+});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-reset-pw]'))return;const em=$('#lem').value.trim();if(!em){$('#le').textContent='Avval emailni yozing.';return}auth.sendPasswordResetEmail(em).then(()=>{$('#le').innerHTML='<span class="ok">Parolni tiklash havolasi emailga yuborildi.</span>'}).catch(er=>{$('#le').textContent='Xato: '+(er.code||er.message)})});
+document.addEventListener('change',e=>{
+ if(e.target.id==='fc'){filt.c=e.target.value;render()}
+ if(e.target.id==='ft'){filt.t=e.target.value;render()}
+ if(e.target.id==='imp'){const file=e.target.files[0];if(!file)return;file.text().then(txt=>{const d=JSON.parse(txt);
+  if(!Array.isArray(d.lessons)||!Array.isArray(d.tests)||!d.tests.every(t=>Array.isArray(t.q)))throw new Error('format');
+  lessons=d.lessons;tests=d.tests;if(Array.isArray(d.formulas))formulas=d.formulas;saveContent();render();$('#impm').innerHTML='<span class="ok">Tiklandi.</span>'}).catch(()=>{$('#impm').innerHTML='<span class="bad">Fayl noto‘g‘ri.</span>'})}
+});
+document.addEventListener('input',e=>{
+ const id=e.target.id;
+ if(id==='sl'){sim.l=+e.target.value;simUpdate()}
+ if(id==='si'){sim.i=+e.target.value;simUpdate()}
+ if(id==='sm'){sim.m=e.target.value;simUpdate()}
+ if(id==='dk'){dec.k=+e.target.value;simUpdate()}
+ if(id==='diso'){dec.iso=e.target.value;simUpdate()}
+ if(id==='fq'){fq=e.target.value;$('#flist').innerHTML=flist()}
+});
+document.addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target;
+ if(f.id==='quiz'){gradeQuiz(false);return}
+ if(f.id==='lf'){const pw=$('#lp').value,btn=$('#lbtn'),err=m=>{$('#le').textContent=m};btn.disabled=true;err('');
+  try{
+   if(lr==='student'&&cfg.mode==='personal'){
+    const login=$('#llog').value.trim().toLowerCase().replace(/[^a-z0-9.]/g,'');
+    if(!login){err('Loginni yozing.');return}
+    if(CLOUD){const d=await db.doc('logins/'+login).get();if(!d.exists){err('Login yoki parol noto‘g‘ri.');return}await auth.signInWithEmailAndPassword(d.data().email,pw);return /* davomi onAuthStateChanged'da */}
+    const a=accounts.find(x=>x.on&&x.login===login);if(!a||await hash(pw)!==a.ph){err('Login yoki parol noto‘g‘ri.');return}
+    me={k:a.k,n:a.n,f:a.f,c:a.c,mode:'personal'};role='student';saveStudent({k:a.k,n:a.n,f:a.f,c:a.c,ts:Date.now()});
+   }else if(lr==='student'){
+    const n=$('#ln').value.trim().replace(/\s+/g,' '),fm=$('#lfm').value.trim().replace(/\s+/g,' '),c=normC($('#lc').value);
+    if(!n||!fm||!c){err('Ism, familiya va sinfni to‘ldiring.');return}
+    if(await hash(pw)!==cfg.sp){err('Sinf paroli noto‘g‘ri.');return}
+    const k=keyOf(n,fm,c);me={k,n,f:fm,c,mode:'class'};role='student';saveStudent({k,n,f:fm,c,ts:Date.now()});
+   }else if(CLOUD){
+    await auth.signInWithEmailAndPassword($('#lem').value.trim(),pw);return /* davomi onAuthStateChanged'da */
+   }else{
+    const h=await hash(pw);if(h!==cfg.tp){err('Parol noto‘g‘ri.');return}role='teacher';me=null;sess=h;store.set('sess3',sess);
+   }
+   tab='darslar';quiz=null;store.set('role3',role);store.set('me3',me);render();
+  }catch(er){err(er.code&&er.code.startsWith('auth/')?(er.code==='auth/too-many-requests'?'Juda ko‘p urinish. Birozdan keyin qayta urinib ko‘ring.':'Login yoki parol noto‘g‘ri.'):'Xato: '+(er.code||er.message))}
+  finally{if(btn.isConnected)btn.disabled=false}
+  return}
+ if(role!=='teacher')return;
+ if(f.id==='stm'){const m=f.elements.m.value;if(m==='personal'&&!accounts.some(a=>a.on)){$('#stmerr').textContent='Avval pastda kamida bitta o‘quvchi hisobini yarating.';return}cfg.mode=m;saveCfg();render();$('#sm3').textContent='Saqlandi.';return}
+ if(f.id==='st'){const sp=$('#sp').value,tp=$('#tp')?$('#tp').value:'',er=$('#sterr');er.textContent='';$('#sm2').textContent='';
+  if(!sp&&!tp){er.textContent='Yangi parolni yozing.';return}
+  if(sp&&sp.length<4){er.textContent='Sinf paroli kamida 4 belgi bo‘lsin.';return}
+  if(tp&&tp.length<6){er.textContent='O‘qituvchi paroli kamida 6 belgi bo‘lsin.';return}
+  if(!CLOUD&&await hash($('#tp0').value)!==cfg.tp){er.textContent='Hozirgi o‘qituvchi paroli noto‘g‘ri.';return}
+  if(sp)cfg.sp=await hash(sp);if(tp){cfg.tp=await hash(tp);sess=cfg.tp;store.set('sess3',sess)}
+  saveCfg();f.reset();$('#sm2').textContent='Saqlandi.';return}
+ if(f.id==='accAdd'){const c=normC(f.elements.c.value),lines=f.elements.list.value.split('\n').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean),btn=$('#accBtn');$('#accErr').textContent='';
+  if(!c||!lines.length){$('#accErr').textContent='Sinf va kamida bitta o‘quvchini yozing.';return}
+  btn.disabled=true;const out=[],skip=[];
+  try{for(const ln of lines){const [fm,...rest]=ln.split(' '),n=rest.join(' ');if(!n){skip.push(ln+' – ism yozilmagan');continue}const r=await createAccount(n,fm,c);if(r.err)skip.push(ln+' – '+r.err);else out.push(r);btn.textContent=`Yaratilmoqda… ${out.length} / ${lines.length}`}}
+  catch(er){skip.push('Xato: '+(er.code||er.message))}
+  newCreds=out;render();if(skip.length)$('#accErr').textContent='Yaratilmadi: '+skip.join('; ');return}
+ if(f.id==='fadd'){const o={id:Date.now(),g:f.elements.g.value.trim(),f:f.elements.f.value.trim(),d:f.elements.d.value.trim()};if(!o.g||!o.f)return;formulas.push(o);saveContent();render();return}
+ if(f.id==='ls'){const o={t:f.elements.t.value.trim(),d:f.elements.d.value.trim(),p:f.elements.p.value.split('\n').map(x=>x.trim()).filter(Boolean)};if(!o.t)return;
+  if(f.dataset.id){const l=lessons.find(x=>x.id===+f.dataset.id);if(l)Object.assign(l,o);edit=null}else lessons.push({id:Date.now(),...o});saveContent();render();return}
+ if(f.id==='nt2'){const v=$('#ntn').value.trim();if(v){const id=Date.now();tests.push({id,t:v,min:0,q:[]});saveContent();render();const d=document.querySelector(`details[data-k="t${id}"]`);if(d){d.open=true;d.scrollIntoView({block:'start'})}}return}
+ if(f.dataset.tset){const t=tests.find(x=>x.id===+f.dataset.tset);if(t){t.t=f.elements.t.value.trim()||t.t;t.min=Math.max(0,Math.min(180,parseInt(f.elements.min.value)||0));saveContent();render()}return}
+ if(f.dataset.qf){const t=tests.find(x=>x.id===+f.dataset.t),g=n=>f.elements[n].value.trim();if(!t)return;
+  const raw=[0,1,2,3].map(i=>g('o'+i)),a=+f.elements.a.value;
+  if(!raw[a]){f.querySelector('[data-qerr]').textContent='Tanlangan to‘g‘ri javob varianti bo‘sh.';return}
+  const keep=raw.map((v,i)=>[v,i]).filter(([v])=>v);if(keep.length<2){f.querySelector('[data-qerr]').textContent='Kamida 2 ta variant kerak.';return}
+  t.q.push({q:g('q'),o:keep.map(([v])=>v),a:keep.findIndex(([,i])=>i===a),e:g('e')});saveContent();render();
+  const nf=document.querySelector(`form[data-qf][data-t="${t.id}"] input[name=q]`);if(nf)nf.focus();return}
+});
+
+/* ===================== Ishga tushirish ===================== */
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Kutubxona yuklanmadi: '+src));document.head.appendChild(s)})}
+async function cloudInit(){
+ const V='https://www.gstatic.com/firebasejs/10.12.2/';
+ await loadScript(V+'firebase-app-compat.js');await loadScript(V+'firebase-auth-compat.js');await loadScript(V+'firebase-firestore-compat.js');
+ firebase.initializeApp(FIREBASE);db=firebase.firestore();auth=firebase.auth();
+ db.doc('meta/content').onSnapshot(d=>{if(d.exists){const v=d.data();lessons=v.lessons||[];tests=v.tests||[];formulas=v.formulas||clone(DEF_FORMULAS);
+  if(tUser&&(v.cv||1)<CV){migrate();saveContent()}store.set('lessons2',lessons);store.set('tests3',tests);store.set('form3',formulas);softRender()}else if(tUser)saveContent()},fail);
+ db.doc('meta/cfg').onSnapshot(d=>{if(d.exists){cfg.sp=d.data().sp;cfg.mode=d.data().mode||'class'}else if(tUser)saveCfg();
+  if(role==='student'&&(me.mode||'class')!==cfg.mode)logout();
+  if(!cfgLoaded)cfgLoaded=true;softRender()},er=>{cfgLoaded=true;fail(er);render()});
+ auth.onAuthStateChanged(async u=>{tUser=null;unsub.forEach(f=>f());unsub=[];const was=role;
+  if(u&&u.email&&!u.email.endsWith('@'+STUDENT_DOMAIN)){
+   tUser=u;role='teacher';me=null;
+   db.doc('meta/content').get().then(d=>{if(!d.exists)saveContent()});db.doc('meta/cfg').get().then(d=>{if(!d.exists)saveCfg()});
+   unsub.push(db.collection('results').onSnapshot(q=>{results=q.docs.map(d=>({...d.data(),id:d.id}));softRender()},fail));
+   unsub.push(db.collection('students').onSnapshot(q=>{studs=q.docs.map(d=>({...d.data(),k:d.id}));softRender()},fail));
+   unsub.push(db.collection('accounts').onSnapshot(q=>{accounts=q.docs.map(d=>d.data()).filter(a=>a.on);softRender()},fail));
+  }else if(u){
+   const d=await db.collection('accounts').doc(u.uid).get().catch(()=>null);
+   if(d&&d.exists&&d.data().on){const a=d.data();me={k:a.k,n:a.n,f:a.f,c:a.c,uid:u.uid,mode:'personal'};role='student';saveStudent({k:a.k,n:a.n,f:a.f,c:a.c,ts:Date.now()})}
+   else{auth.signOut();role=null;me=null;const le=$('#le');if(le)le.textContent='Bu hisob o‘chirilgan. O‘qituvchiga murojaat qiling.'}
+  }else if(role==='teacher'||(role==='student'&&me&&me.mode==='personal')){role=null;me=null}
+  if(role!==was){tab='darslar';quiz=null;store.set('role3',role);store.set('me3',me);render()}else softRender()});
+}
+(async()=>{
+ if(!window.crypto||!crypto.subtle){$('#view').innerHTML='<div class="note">Sayt xavfsiz manzil (https://) orqali ochilishi kerak.</div>';return}
+ /* Eski versiyadan o'tish: ochiq parollarni xeshga aylantiramiz */
+ if(!cfg)cfg=clone(DEF_CFG);else if(!cfg.h){cfg={sp:await hash(cfg.sp||'fizika11'),tp:await hash(cfg.tp||'ustoz2025'),h:1}}
+ if(!cfg.mode)cfg.mode='class';store.set('cfg3',cfg);
+ if(store.get('cv3',1)<CV){migrate();store.set('lessons2',lessons);store.set('tests3',tests);store.set('form3',formulas);store.set('cv3',CV)}
+ results.forEach(r=>{if(!r.id)r.id=rid()});store.set('results3',results);
+ tests.forEach(t=>{if(t.min==null)t.min=0});
+ /* Sessiyani tekshirish: localStorage'ni qo'lda o'zgartirib kirib bo'lmaydi */
+ if(role==='teacher'&&(CLOUD||sess!==cfg.tp))role=null;
+ if(role==='student'){
+  if(!(me&&me.n))role=null;
+  else{if(!me.k)me.k=keyOf(me.n,me.f,me.c);if(!me.mode)me.mode='class';
+   if(me.mode==='personal'&&(CLOUD||!accounts.some(a=>a.on&&a.k===me.k)))role=null; /* bulutda Firebase tasdiqlaydi */
+   if(!CLOUD&&me.mode!==cfg.mode)role=null}}
+ if(!role)me=null;store.set('role3',role);store.set('me3',me);
+ render();
+ if(CLOUD)cloudInit().catch(er=>{cfgLoaded=true;fail(er);render()});
+})();
+</script>
+</body>
+</html>
