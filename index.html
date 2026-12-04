@@ -471,6 +471,8 @@ async function cloudInit(){
  const V='https://www.gstatic.com/firebasejs/10.12.2/';
  await loadScript(V+'firebase-app-compat.js');await loadScript(V+'firebase-auth-compat.js');await loadScript(V+'firebase-firestore-compat.js');
  firebase.initializeApp(FIREBASE);db=firebase.firestore();auth=firebase.auth();
+ try{db.settings({experimentalAutoDetectLongPolling:true})}catch(e){}
+ setTimeout(()=>{if(!cfgLoaded){cfgLoaded=true;fail({message:'Ma’lumotlar bazasiga ulanib bo‘lmadi. Internetni tekshiring yoki sahifani yangilang.'});render()}},10000);
  db.doc('meta/content').onSnapshot(d=>{if(d.exists){const v=d.data();lessons=v.lessons||[];tests=v.tests||[];formulas=v.formulas||clone(DEF_FORMULAS);
   if(tUser&&(v.cv||1)<CV){migrate();saveContent()}store.set('lessons2',lessons);store.set('tests3',tests);store.set('form3',formulas);softRender()}else if(tUser)saveContent()},fail);
  db.doc('meta/cfg').onSnapshot(d=>{if(d.exists){cfg.sp=d.data().sp;cfg.mode=d.data().mode||'class'}else if(tUser)saveCfg();
