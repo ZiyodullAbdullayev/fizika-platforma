@@ -27,7 +27,9 @@ Firebase'ning bepul tarifi (Spark) bitta maktab uchun yetarli.
 ## 3. O'qituvchi hisobi
 1. Chap menyu: **Build → Authentication → Get started**.
 2. **Sign-in method** → **Email/Password** → yoqing (Enable) → Save.
-3. **Users** → **Add user** → o'qituvchi emaili va parolini yozing.
+3. Shu yerda **Anonymous** usulini ham yoqing (Enable) → Save.
+   Bu «umumiy sinf paroli» rejimida o'quvchilarni xavfsiz kiritish uchun kerak. Usiz test topshirib bo'lmaydi.
+4. **Users** → **Add user** → o'qituvchi emaili va parolini yozing.
    Kirishda shu email va parol ishlatiladi.
 
 O'quvchilar hisoblarini o'qituvchi saytning o'zida yaratadi (**Sozlamalar → O'quvchi hisoblari**).
@@ -74,7 +76,8 @@ service cloud.firestore {
     }
     // Test natijalari
     match /results/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['id','k','n','f','c','s','t','tid','tn','ts','uid'])
+      allow create: if request.auth != null
+                    && request.resource.data.keys().hasOnly(['id','k','n','f','c','s','t','tid','tn','ts','uid'])
                     && request.resource.data.s is int && request.resource.data.t is int
                     && request.resource.data.s <= request.resource.data.t
                     && (mode() != 'personal'
@@ -85,7 +88,8 @@ service cloud.firestore {
     }
     // O'quvchilar ro'yxati (oxirgi kirish vaqti)
     match /students/{id} {
-      allow create, update: if request.resource.data.keys().hasOnly(['k','n','f','c','ts'])
+      allow create, update: if request.auth != null
+                            && request.resource.data.keys().hasOnly(['k','n','f','c','ts'])
                             && (mode() != 'personal' || (activeStudent() && id == account().k));
       allow read, delete: if isTeacher();
     }

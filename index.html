@@ -306,7 +306,7 @@ function natijalar(){
  <div class="tools"><select id="fc" aria-label="Sinf bo‘yicha"><option value="">Barcha sinflar</option>${classes.map(c=>`<option ${c===filt.c?'selected':''}>${esc(c)}</option>`).join('')}</select><select id="ft" aria-label="Test bo‘yicha"><option value="">Barcha testlar</option>${tnames.map(c=>`<option ${c===filt.t?'selected':''}>${esc(c)}</option>`).join('')}</select><button class="btn ghost sm" data-csv="1" ${R.length?'':'disabled'}>Excel (CSV) yuklab olish</button><button class="btn danger sm" data-clr="1" ${R.length?'':'disabled'}>Ko‘rsatilgan natijalarni o‘chirish</button></div>
  <div class="grid"><div class="stat"><span class="mute">O‘quvchilar</span><b>${S.length}</b></div><div class="stat"><span class="mute">Topshirilgan testlar</span><b>${R.length}</b></div><div class="stat"><span class="mute">O‘rtacha natija</span><b>${avg}%</b></div></div>
  <h3>Test natijalari</h3>`+tbl(['Familiya, ism','Sinf','Test','Sana','Ball','%',''],R.slice().sort((a,b)=>b.ts-a.ts).map(r=>[r.f+' '+r.n,r.c,r.tn||'Test',dtt(r.ts),r.s+' / '+r.t,{html:`<b class="${pct(r)>=80?'ok':pct(r)<50?'bad':'warn'}">${pct(r)}%</b>`},{html:`<button class="btn danger sm" data-del-r="${esc(r.id)}" aria-label="Natijani o‘chirish">✕</button>`}]))
- +`<h3>O‘quvchilar</h3>`+tbl(['Familiya, ism','Sinf','Oxirgi kirish','Testlar','O‘rtacha'],S.map(s=>{const m=R.filter(r=>sameStud(r,s));return [s.f+' '+s.n,s.c,dtt(s.ts),m.length,m.length?Math.round(m.reduce((a,r)=>a+pct(r),0)/m.length)+'%':'—']}));
+ +`<h3>O‘quvchilar</h3>`+tbl(['Familiya, ism','Sinf','Oxirgi kirish','Testlar','O‘rtacha',...(cfg.mode==='personal'?[]:[''])],S.map(s=>{const m=R.filter(r=>sameStud(r,s));return [s.f+' '+s.n,s.c,dtt(s.ts),m.length,m.length?Math.round(m.reduce((a,r)=>a+pct(r),0)/m.length)+'%':'—',...(cfg.mode==='personal'?[]:[{html:`<button class="btn danger sm" data-del-s="${esc(s.k)}" aria-label="O‘quvchini o‘chirish">✕</button>`}])]}));
 }
 const csvq=v=>`"${String(v??'').replace(/"/g,'""')}"`;
 function csv(){const R=filtered().slice().sort((a,b)=>a.ts-b.ts);
@@ -386,6 +386,7 @@ document.addEventListener('click',async e=>{
  if(x=g('[data-del-f]')){if(sure(x)){formulas=formulas.filter(f=>f.id!==+x.dataset.delF);saveContent();$('#flist').innerHTML=flist()}return}
  if(x=g('[data-del-r]')){if(sure(x))delResults([x.dataset.delR]);return}
  if(x=g('[data-clr]')){if(sure(x))delResults(filtered().map(r=>r.id));return}
+ if(x=g('[data-del-s]')){if(sure(x)){const k=x.dataset.delS;if(CLOUD)db.collection('students').doc(k).delete().catch(fail);else{studs=studs.filter(s=>s.k!==k);store.set('studs3',studs);render()}}return}
  if(g('[data-csv]')){csv();return}
  if(g('[data-cred-csv]')){download('loginlar.csv','﻿'+[['Familiya','Ism','Sinf','Login','Parol'].map(csvq).join(';'),...newCreds.map(x=>[x.f,x.n,x.c,x.login,x.pw].map(csvq).join(';'))].join('\r\n'),'text/csv;charset=utf-8');return}
  if(g('[data-cred-print]')){printCreds();return}
@@ -427,14 +428,15 @@ document.addEventListener('submit',async e=>{
     const n=$('#ln').value.trim().replace(/\s+/g,' '),fm=$('#lfm').value.trim().replace(/\s+/g,' '),c=normC($('#lc').value);
     if(!n||!fm||!c){err('Ism, familiya va sinfni to‘ldiring.');return}
     if(await hash(pw)!==cfg.sp){err('Sinf paroli noto‘g‘ri.');return}
-    const k=keyOf(n,fm,c);me={k,n,f:fm,c,mode:'class'};role='student';saveStudent({k,n,f:fm,c,ts:Date.now()});
+    if(CLOUD&&auth&&!auth.currentUser)await auth.signInAnonymously();
+    const k=keyOf(n,fm,c);me={k,n,f:fm,c,mode:'class'};if(CLOUD&&auth.currentUser)me.uid=auth.currentUser.uid;role='student';saveStudent({k,n,f:fm,c,ts:Date.now()});
    }else if(CLOUD){
     await auth.signInWithEmailAndPassword($('#lem').value.trim(),pw);return /* davomi onAuthStateChanged'da */
    }else{
     const h=await hash(pw);if(h!==cfg.tp){err('Parol noto‘g‘ri.');return}role='teacher';me=null;sess=h;store.set('sess3',sess);
    }
    tab='darslar';quiz=null;store.set('role3',role);store.set('me3',me);render();
-  }catch(er){err(er.code&&er.code.startsWith('auth/')?(er.code==='auth/too-many-requests'?'Juda ko‘p urinish. Birozdan keyin qayta urinib ko‘ring.':'Login yoki parol noto‘g‘ri.'):'Xato: '+(er.code||er.message))}
+  }catch(er){err(er.code&&er.code.startsWith('auth/')?(er.code==='auth/too-many-requests'?'Juda ko‘p urinish. Birozdan keyin qayta urinib ko‘ring.':(er.code==='auth/operation-not-allowed'||er.code==='auth/admin-restricted-operation')?'Firebase’da anonim kirish yoqilmagan. O‘qituvchiga murojaat qiling.':'Login yoki parol noto‘g‘ri.'):'Xato: '+(er.code||er.message))}
   finally{if(btn.isConnected)btn.disabled=false}
   return}
  if(role!=='teacher')return;
@@ -485,6 +487,9 @@ async function cloudInit(){
    unsub.push(db.collection('results').onSnapshot(q=>{results=q.docs.map(d=>({...d.data(),id:d.id}));softRender()},fail));
    unsub.push(db.collection('students').onSnapshot(q=>{studs=q.docs.map(d=>({...d.data(),k:d.id}));softRender()},fail));
    unsub.push(db.collection('accounts').onSnapshot(q=>{accounts=q.docs.map(d=>d.data()).filter(a=>a.on);softRender()},fail));
+  }else if(u&&u.isAnonymous){
+   /* umumiy sinf paroli rejimidagi o'quvchi: kim ekani kirish oynasida yoki localStorage'da belgilangan */
+   if(role==='student'&&me){if(!me.uid)me.uid=u.uid}else{role=null;me=null}
   }else if(u){
    const d=await db.collection('accounts').doc(u.uid).get().catch(()=>null);
    if(d&&d.exists&&d.data().on){const a=d.data();me={k:a.k,n:a.n,f:a.f,c:a.c,uid:u.uid,mode:'personal'};role='student';saveStudent({k:a.k,n:a.n,f:a.f,c:a.c,ts:Date.now()})}
